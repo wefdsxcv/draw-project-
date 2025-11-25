@@ -1,0 +1,16 @@
+{
+  "name": "my-draw-app",
+  "version": "1.0.0",
+  "description": "コードの解説は大体chat gptに質問した内容から自分でまとめたりしている。　最後にchat gptに質問したurlを貼る。また参考にしたwebサイト等のurlも記載。",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}

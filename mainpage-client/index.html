@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>お絵描きアプリ</title><!--ブラウザのタブに表示される内容-->
+        <link rel="stylesheet" href="style.css"><!--rel="stylesheet" スタイルシート（css）だと伝えている。 href="style.css"パス名-->
+    </head>
+
+    <body >
+        <!--モーダル画面-->
+        <div id ="savegamenn" class="savegamenn">
+            <h1 class="savetext">×ボタンを押せたら保存完了だよ！頑張ってね</h1>
+            <button id="runwayBtn" class="runwayBtn"> ✖ </button>
+            <p id="message" class="message"></p>
+        </div>
+
+        <div id="toolbar" class="toolbar"><!--id をつけると、一意の名前が付く。dom要素を取得する際に必要。-->
+            <!--<butoon>はデフォルトでtype ="submit"-->
+            <button id ="savefile" >ローカル保存</button>
+            <button id="undo" >一つ戻る</button>
+            <button id="redo" >一つ進む</button>
+            <!--<label>入力フォーム系の要素（<input>, <textarea>, <select>） に 説明用のテキストを関連付ける ためのタグです。
+            関連付けられたラベルをクリックすると、その入力欄にフォーカスが当たります-->
+            <label for="colorpicker">色</label>
+            <input type="color" id="colorpicker" value="#000000">
+
+            <label for="thickness">太さ</label>
+            <input type="range" id="thickness" min="1" max="20" value="2">
+            <button id ="sindanBtn" >性格診断ボタン</button>
+            
+            <!--診断用のモーダル定義用-->
+            <div id ="sindan-modal" class="sindan-modal">
+                <div id ="loading" class="loading">判定中</div> <!--初期はdisplay:none-->
+                    <span id ="result" class="result">結果発表用</span><!--初期はdisplay:none-->
+                    <button id ="batuBtn">閉じる</button>
+            </div>
+                
+            <button id ="mattinguBtn">
+                お絵描きマッチング開始!!（他のプレイヤーと一緒に書けるよ）
+            </button>
+            <div id="mattingu_modal" class="mattingu_modal" >
+                <label for="genderSelect">性別を選択：</label>
+                    <select id="genderSelect"><!--htmlのタグ、ドロップリストにする-->
+                        <option value="">--選択してください--</option>
+                        <option value="male">男性</option>
+                        <option value="female">女性</option>
+                        <option value="other">その他</option>
+                    </select>
+                <p id ="mattigu_loading_modal" class="mattigu_loading_modal"><!--初期は非表示-->
+                    マッチング中...
+                </p>
+                <p id ="mattingu_profile_modal" class="mattigu_profile_modal"><!--初期は非表示-->
+                    
+                </p>
+            </div>
+
+            <div>
+                <button id="start_bet_Btn">賭博ゲーム開始</button>
+            </div>
+            <div id="rule_modal" class="bet_modal_ruleText">
+                <p>ルール:cpuがランダムに図形を描画します。描画すると思う図形を選択して正解なら+2000、外れなら-2000。何も選択しないと勝手に-2000されるから気を付けてね！５ターン経過するか0点になると終了だよ！　高得点を目指そう！</p>
+            </div>
+            
+            <button id="pen">ペン</button>
+            <button id="eraser">消しゴム</button>
+            <button id="random">ランダム:OFF</button>
+
+            <div id ="chatText" class="chatText">
+                
+            </div>
+        </div>
+        <!--HTMLの 描画用のキャンバス（画布） タグ。JavaScriptで描くことができる領域を作れる。-->
+        <canvas id="canvas" class="canvas"></canvas>
+
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,52 @@
+<!--classは-で区分け、idは_で区分け-->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>お絵描き賭博ゲーム</title>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body>
+    <!-- 名前入力モーダル -->
+    <div id="name_modal" class="modal-nameInput">
+        <h1>プレイヤーネームを入力してください</h1>
+        <input type="text" id="player_name" placeholder="名前を入力">
+        <button id="ok_btn">OK</button>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="game_screnn" class="modal-game-screnn">
+        
+        <div id="scorelabel"class="game-score">スコア
+            <div id="score"> 5000</div>
+        </div>
+        
+        <div id="turn" class="game-turnhaiti">1</div>
+        <div id="timer" class ="game-timer">10</div>
+        <canvas id="game_canvas" width="640px" height="400px" class="game-canvas"></canvas>
+        <div>
+            <button class="game-coiceBtn" id="line">直線</button> 
+            <button class="game-coiceBtn" id="maru">○</button>
+            <button class="game-coiceBtn" id="sikaku">□</button>
+        </div>
+    </div>
+    
+    <div id="game_over_modal" class="modal-game-over">
+        <h1>ゲームオーバー！</h1>
+        <button id="finish_btn">終了</button>
+    </div>
+
+    <!-- ランキング結果モーダル -->
+    <div id="result_modal" class="modal-result">
+        <h1>順位発表</h1>
+        <ol id="ranking_list"><!--olは順序をつけて表示。　　ulは順序無し-->
+
+        </ol>
+    </div>
+
+    
+
+    <!-- JS読み込み -->
+    <script src="game.js"></script>
+</body>
+</html> 
